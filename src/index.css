@@ -62,7 +62,8 @@
   body { @apply bg-surface font-sans text-[15px] leading-relaxed text-ink-soft antialiased transition-colors duration-300 sm:text-base; }
   h1, h2, h3, h4 { @apply font-display font-semibold text-ink; letter-spacing: -0.015em; }
   h1, h2 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  /* En pantallas angostas "pretty" deja huecos raros: solo se usa desde tablet */
+  @media (min-width: 768px) { p { text-wrap: pretty; } }
   ::selection { @apply bg-navy-800 text-white; }
 }
 

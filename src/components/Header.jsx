@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Clock, Mail, Menu, Phone, X } from "lucide-react";
 import { CONTACT, NAV } from "../data/site.js";
 import ThemeToggle from "./ThemeToggle.jsx";
@@ -8,6 +8,11 @@ import Flag from "./Flag.jsx";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Barra tricolor que se llena (o retrocede) según el avance del scroll
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  const clip = useTransform(progress, (v) => `inset(0 ${(1 - v) * 100}% 0 0)`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -18,7 +23,9 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="flag-stripe h-1" aria-hidden="true" />
+      <div className="relative h-1 bg-navy-950" aria-hidden="true">
+        <motion.div className="flag-stripe absolute inset-0" style={{ clipPath: clip }} />
+      </div>
       {/* Barra superior */}
       <div className={`hidden overflow-hidden bg-navy-950 text-xs text-white/70 transition-all duration-300 md:block ${scrolled ? "h-0" : "h-10"}`}>
         <div className="container-x flex h-10 items-center justify-between">

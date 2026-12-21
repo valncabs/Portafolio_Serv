@@ -28,7 +28,6 @@ Todo el contenido está en **`src/data/site.js`**:
 | Habilidades del perfil "Quién soy" | `SKILLS` |
 | Servicios, pasos de restauración, proceso | `SERVICES`, `BUILD_STEPS`, `PROCESS` |
 | Trabajos del portafolio | `WORKS` |
-| Preguntas frecuentes | `FAQ` |
 
 ### Fotos
 - **Foto de Juan Bautista:** `public/images/juan-bautista.jpg` (vertical, 4:5)

@@ -38,7 +38,7 @@ export default function Contact() {
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <p className="label">
-            <span className="label-num">07</span>
+            <span className="label-num">06</span>
             <span className="h-px w-8 bg-ink-soft/20" />
             Contacto
           </p>

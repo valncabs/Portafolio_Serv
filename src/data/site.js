@@ -37,7 +37,6 @@ export const NAV = [
   { href: "#servicios", label: "Servicios" },
   { href: "#restauracion", label: "Restauración" },
   { href: "#trabajos", label: "Trabajos" },
-  { href: "#preguntas", label: "Preguntas" },
 ];
 
 /** Datos técnicos generales (no son cifras de la empresa) */
@@ -183,33 +182,6 @@ export const CATEGORIES = {
   mantenimiento: "Mantenimiento",
   restauracion: "Restauración",
 };
-
-export const FAQ = [
-  {
-    q: "¿Cada cuánto se debe hacer mantenimiento a un autoclave?",
-    a: "Depende del uso y de las recomendaciones del fabricante. Un equipo de uso diario se beneficia de un mantenimiento preventivo periódico; en la visita técnica se define la frecuencia adecuada para cada caso.",
-  },
-  {
-    q: "¿Atienden autoclaves de cualquier marca?",
-    a: "Se trabaja con autoclaves de distintas marcas y tipos: verticales, horizontales y de mesa. Indícanos la marca y el modelo del equipo para confirmarte.",
-  },
-  {
-    q: "¿Cuánto tiempo toma restaurar un autoclave?",
-    a: "Depende del tamaño, del estado del equipo y de la disponibilidad de repuestos. Después de la evaluación se entrega un cronograma con los tiempos estimados.",
-  },
-  {
-    q: "¿El servicio se presta en sitio?",
-    a: "Sí. El diagnóstico y el mantenimiento pueden realizarse en el consultorio, clínica o laboratorio. Las reparaciones mayores pueden requerir trasladar el equipo al taller.",
-  },
-  {
-    q: "¿Atienden fuera de Barranquilla?",
-    a: "Sí. La sede está en Barranquilla, Atlántico, y se presta servicio en toda Colombia. Escríbenos con la ubicación del equipo para coordinar la visita o el traslado.",
-  },
-  {
-    q: "¿Se entrega soporte del trabajo realizado?",
-    a: "Sí. Al finalizar cada servicio se entrega un informe técnico con lo realizado, los repuestos utilizados y las recomendaciones para el equipo.",
-  },
-];
 
 export const waLink = (text = "Hola, quiero información sobre los servicios de autoclaves de Tecni Jiménez.") =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;

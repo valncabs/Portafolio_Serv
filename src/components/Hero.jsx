@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, BadgeCheck, Cog, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, Wrench } from "lucide-react";
 import Flag from "./Flag.jsx";
 import { CONTACT, OWNER } from "../data/site.js";
 
@@ -8,12 +8,6 @@ const fade = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] },
 });
-
-const PILLS = [
-  { icon: Wrench, label: "Reparación", color: "text-flag-red-ink" },
-  { icon: Cog, label: "Mantenimiento", color: "text-brand-500" },
-  { icon: Sparkles, label: "Restauración", color: "text-sun-ink" },
-];
 
 export default function Hero() {
   return (
@@ -60,15 +54,7 @@ export default function Hero() {
             Cada equipo se entrega probado en presión, temperatura y ciclos completos.
           </motion.p>
 
-          <motion.ul {...fade(0.22)} className="mt-7 flex flex-wrap gap-2">
-            {PILLS.map(({ icon: Icon, label, color }) => (
-              <li key={label} className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium text-ink">
-                <Icon className={`size-4 ${color}`} strokeWidth={2} /> {label}
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div {...fade(0.28)} className="mt-9 flex flex-wrap gap-3">
+          <motion.div {...fade(0.24)} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
             <a href="#contacto" className="btn btn-accent group">
               Solicitar cotización <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
@@ -111,9 +97,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.85 }}
-            className="absolute -right-2 top-6 flex items-center gap-2 rounded-full border border-line bg-surface/90 px-3.5 py-2 text-xs font-semibold text-ink shadow-lg shadow-navy-950/10 backdrop-blur sm:-right-6"
+            className="absolute right-2 top-2.5 flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[0.68rem] font-semibold sm:-right-6 sm:top-6 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs text-ink shadow-lg shadow-navy-950/10 backdrop-blur"
           >
-            <BadgeCheck className="size-4 text-emerald-500" /> Diagnóstico experto
+            <BadgeCheck className="size-3.5 text-emerald-500 sm:size-4" /> Diagnóstico experto
           </motion.div>
         </motion.figure>
       </div>

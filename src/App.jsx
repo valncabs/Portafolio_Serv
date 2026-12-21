@@ -7,7 +7,6 @@ import Services from "./components/Services.jsx";
 import Restoration from "./components/Restoration.jsx";
 import Process from "./components/Process.jsx";
 import Work from "./components/Work.jsx";
-import Faq from "./components/Faq.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
@@ -24,7 +23,6 @@ export default function App() {
         <Restoration />
         <Process />
         <Work />
-        <Faq />
         <Contact />
       </main>
       <Footer />
