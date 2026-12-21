@@ -20,7 +20,13 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  /* Pantallas grandes y TV: todo el sitio escala de forma proporcional */
+  @media (min-width: 1680px) { html { font-size: 106.25%; } }
+  @media (min-width: 1920px) { html { font-size: 112.5%; } }
+  @media (min-width: 2400px) { html { font-size: 137.5%; } }
+  @media (min-width: 3200px) { html { font-size: 175%; } }
+  img { max-width: 100%; }
   body { @apply bg-white font-sans text-[15px] leading-relaxed text-navy-800 antialiased sm:text-base; }
   h1, h2, h3, h4 { @apply font-display font-semibold text-navy-900; letter-spacing: -0.015em; }
   h1, h2 { text-wrap: balance; }
@@ -29,7 +35,7 @@
 }
 
 @layer components {
-  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .container-x { @apply mx-auto w-full max-w-[75rem] px-5 sm:px-8 lg:px-10; }
 
   /* Etiqueta de sección: "01 — Servicios" */
   .label { @apply flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-brand-500; }

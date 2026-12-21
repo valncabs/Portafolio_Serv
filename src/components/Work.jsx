@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Cog, Factory, Wrench, X } from "lucide-react";
+import { Cog, Sparkles, Wrench, X } from "lucide-react";
 import SectionHeading from "./SectionHeading.jsx";
 import Reveal from "./Reveal.jsx";
 import { CATEGORIES, WORKS } from "../data/site.js";
 
 const FILTERS = [["todos", "Todos"], ...Object.entries(CATEGORIES)];
-const ICONS = { reparacion: Wrench, mantenimiento: Cog, fabricacion: Factory };
+const ICONS = { reparacion: Wrench, mantenimiento: Cog, restauracion: Sparkles };
 
 export default function Work() {
   const [filter, setFilter] = useState("todos");
@@ -26,7 +26,7 @@ export default function Work() {
           number="05"
           label="Portafolio"
           title="Trabajos realizados."
-          text="Una selección de reparaciones, mantenimientos y equipos fabricados para clientes del sector salud."
+          text="Una selección de reparaciones, mantenimientos y equipos restaurados para clientes del sector salud."
         />
 
         <Reveal className="mt-12 border-b border-line">
@@ -61,7 +61,7 @@ export default function Work() {
                 className="group"
               >
                 <button onClick={() => setActive(w)} className="block w-full overflow-hidden rounded-[6px] text-left" aria-label={`Ampliar: ${w.title}`}>
-                  <div className="aspect-[4/3] overflow-hidden">
+                  <div className="aspect-[4/5] overflow-hidden bg-[#e9eef5]">
                     <WorkMedia work={w} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                   </div>
                 </button>
@@ -82,7 +82,7 @@ export default function Work() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setActive(null)}
-            className="fixed inset-0 z-[60] grid place-items-center bg-navy-950/80 p-5"
+            className="fixed inset-0 z-[60] grid place-items-center bg-navy-950/80 p-3 sm:p-5"
             role="dialog"
             aria-modal="true"
             aria-label={active.title}
@@ -93,9 +93,9 @@ export default function Work() {
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-[6px] bg-white"
+              className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[6px] bg-white"
             >
-              <div className="aspect-[16/10]"><WorkMedia work={active} /></div>
+              <div className="min-h-0 flex-1 bg-navy-950"><WorkMedia work={active} fit="contain" className="max-h-[70dvh]" /></div>
               <figcaption className="p-6">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-500">{CATEGORIES[active.category]}</p>
                 <h3 className="mt-2 text-xl">{active.title}</h3>
@@ -113,12 +113,12 @@ export default function Work() {
 }
 
 /** Foto del trabajo; si no existe, un marcador neutro */
-function WorkMedia({ work, className = "" }) {
+function WorkMedia({ work, className = "", fit = "cover" }) {
   const [failed, setFailed] = useState(!work.image);
   const Icon = ICONS[work.category];
 
   if (!failed) {
-    return <img src={work.image} alt={work.title} loading="lazy" onError={() => setFailed(true)} className={`size-full object-cover ${className}`} />;
+    return <img src={work.image} alt={work.title} loading="lazy" onError={() => setFailed(true)} className={`size-full ${fit === "contain" ? "object-contain" : "object-cover"} ${className}`} />;
   }
   return (
     <div

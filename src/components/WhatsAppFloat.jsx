@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import WhatsAppIcon from "./WhatsAppIcon.jsx";
 import { waLink } from "../data/site.js";
 
 export default function WhatsAppFloat() {
@@ -25,9 +24,9 @@ export default function WhatsAppFloat() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-6 right-6 z-50 grid size-13 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/15 transition-transform hover:scale-105"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-50 block size-14 sm:bottom-6 sm:right-6 2xl:size-16 rounded-full shadow-lg shadow-black/20 transition-transform hover:scale-105"
         >
-          <WhatsAppIcon className="size-6" />
+          <img src="images/whatsapp_logo.webp" alt="" className="size-full" />
         </motion.a>
       )}
     </AnimatePresence>

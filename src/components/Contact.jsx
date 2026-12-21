@@ -3,7 +3,7 @@ import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Reveal from "./Reveal.jsx";
 import { CONTACT, waLink } from "../data/site.js";
 
-const SERVICES = ["Reparación", "Mantenimiento", "Fabricación", "Instalación / Calibración", "Otro"];
+const SERVICES = ["Reparación", "Mantenimiento", "Restauración", "Instalación / Calibración", "Otro"];
 
 export default function Contact() {
   const [error, setError] = useState("");

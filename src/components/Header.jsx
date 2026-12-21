@@ -21,7 +21,7 @@ export default function Header() {
         <div className="container-x flex h-10 items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2"><Phone className="size-3.5" /> {CONTACT.phoneLabel}</span>
-            <span className="flex items-center gap-2"><Mail className="size-3.5" /> {CONTACT.email}</span>
+            <span className="hidden items-center gap-2 lg:flex"><Mail className="size-3.5" /> {CONTACT.email}</span>
           </div>
           <span className="flex items-center gap-2"><Clock className="size-3.5" /> {CONTACT.hours}</span>
         </div>
@@ -29,16 +29,16 @@ export default function Header() {
 
       {/* Navegación */}
       <div className={`border-b bg-white transition-shadow duration-300 ${scrolled ? "border-line shadow-[0_1px_12px_rgba(13,26,51,0.06)]" : "border-line"}`}>
-        <div className="container-x flex h-[72px] items-center justify-between">
+        <div className="container-x flex h-[4.5rem] items-center justify-between">
           <a href="#inicio" className="flex items-center gap-3" aria-label="Tecni Jiménez, ir al inicio">
             <img src="images/emblema.png" alt="" className="h-9 w-auto" />
             <span className="leading-none">
-              <span className="block font-display text-[1.05rem] font-bold tracking-[0.14em] text-navy-800">TECNI JIMÉNEZ</span>
-              <span className="mt-1 block text-[0.6rem] font-medium uppercase tracking-[0.26em] text-muted">Centro de Equipos Médicos</span>
+              <span className="block font-display text-[0.95rem] font-bold sm:text-[1.05rem] tracking-[0.14em] text-navy-800">TECNI JIMÉNEZ</span>
+              <span className="mt-1 block text-[0.55rem] sm:text-[0.6rem] font-medium uppercase tracking-[0.26em] text-muted">Centro de Equipos Médicos</span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+          <nav className="hidden items-center gap-7 xl:flex" aria-label="Navegación principal">
             {NAV.map((item) => (
               <a key={item.href} href={item.href} className="link-underline text-sm font-medium! text-navy-800/80">
                 {item.label}
@@ -49,7 +49,7 @@ export default function Header() {
 
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center text-navy-800 lg:hidden"
+            className="grid size-11 place-items-center text-navy-800 xl:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
           >
@@ -64,10 +64,10 @@ export default function Header() {
               animate={{ height: "auto" }}
               exit={{ height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden border-t border-line bg-white lg:hidden"
+              className="overflow-hidden border-t border-line bg-white xl:hidden"
               aria-label="Navegación móvil"
             >
-              <div className="container-x flex flex-col py-4">
+              <div className="container-x flex max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto py-4">
                 {NAV.map((item) => (
                   <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-line py-3.5 font-medium text-navy-900">
                     {item.label}

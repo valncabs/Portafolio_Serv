@@ -25,13 +25,14 @@ Todo el contenido está en **`src/data/site.js`**:
 |---|---|
 | WhatsApp, teléfono, correo, ciudad, horario | `CONTACT` |
 | Nombre, cargo y foto de Juan Bautista | `OWNER` |
-| Servicios, pasos de fabricación, proceso | `SERVICES`, `BUILD_STEPS`, `PROCESS` |
+| Habilidades del perfil "Quién soy" | `SKILLS` |
+| Servicios, pasos de restauración, proceso | `SERVICES`, `BUILD_STEPS`, `PROCESS` |
 | Trabajos del portafolio | `WORKS` |
 | Preguntas frecuentes | `FAQ` |
 
 ### Fotos
-- **Foto de Juan Bautista:** `public/images/juan-bautista.jpg` (vertical, 4:5).
-- **Fotos de trabajos:** `public/images/trabajos/trabajo-1.jpg` … `trabajo-6.jpg` (horizontal, 4:3).
+- **Foto de Juan Bautista:** `public/images/juan-bautista.jpg` (vertical, 4:5) — formato .jpeg.
+- **Fotos de trabajos:** `public/images/trabajos/trabajo-1.jpeg` … `trabajo-6.jpeg` (vertical, 4:5) — formato .jpeg.
   Para agregar más, súmalas a `WORKS` en `site.js`.
 - Si una foto no existe, el sitio muestra un marcador neutro (o el emblema, en el caso de la foto de Juan Bautista).
 

@@ -4,7 +4,7 @@ import Hero from "./components/Hero.jsx";
 import Capabilities from "./components/Capabilities.jsx";
 import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
-import Fabrication from "./components/Fabrication.jsx";
+import Restoration from "./components/Restoration.jsx";
 import Process from "./components/Process.jsx";
 import Work from "./components/Work.jsx";
 import Faq from "./components/Faq.jsx";
@@ -21,7 +21,7 @@ export default function App() {
         <Capabilities />
         <About />
         <Services />
-        <Fabrication />
+        <Restoration />
         <Process />
         <Work />
         <Faq />

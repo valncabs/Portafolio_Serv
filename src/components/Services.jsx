@@ -1,9 +1,9 @@
-import { ArrowRight, Cog, Factory, Wrench } from "lucide-react";
+import { ArrowRight, Cog, Sparkles, Wrench } from "lucide-react";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import { EXTRAS, SERVICES } from "../data/site.js";
 
-const ICONS = { reparacion: Wrench, mantenimiento: Cog, fabricacion: Factory };
+const ICONS = { reparacion: Wrench, mantenimiento: Cog, restauracion: Sparkles };
 
 export default function Services() {
   return (
@@ -13,7 +13,7 @@ export default function Services() {
           number="02"
           label="Servicios"
           title="Servicio integral para equipos de esterilización."
-          text="Tres líneas de servicio que cubren todo el ciclo de vida del autoclave: desde su construcción hasta su operación diaria."
+          text="Tres líneas de servicio que cubren todo el ciclo de vida del autoclave: desde su operación diaria hasta su restauración completa."
         />
 
         <Reveal className="mt-14 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-3">
@@ -36,8 +36,8 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <a href={s.id === "fabricacion" ? "#fabricacion" : "#contacto"} className="link-underline mt-auto self-start pt-8 text-sm">
-                  {s.id === "fabricacion" ? "Ver proceso de fabricación" : "Solicitar servicio"}
+                <a href={s.id === "restauracion" ? "#restauracion" : "#contacto"} className="link-underline mt-auto self-start pt-8 text-sm">
+                  {s.id === "restauracion" ? "Ver proceso de restauración" : "Solicitar servicio"}
                   <ArrowRight className="size-4" />
                 </a>
               </article>

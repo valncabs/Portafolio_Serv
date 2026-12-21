@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="lg:col-span-5">
           <img src="images/logo-blanco.png" alt="Tecni Jiménez — Centro de Equipos Médicos" className="h-20 w-auto" />
           <p className="mt-6 max-w-sm">
-            Reparación, mantenimiento y fabricación de autoclaves para el sector salud. Dirigido por {OWNER.name}.
+            Reparación, mantenimiento y restauración de autoclaves para el sector salud. Dirigido por {OWNER.name}.
           </p>
         </div>
         <FooterCol title="Navegación" className="lg:col-span-2">

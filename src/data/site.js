@@ -10,22 +10,31 @@ export const CONTACT = {
   whatsapp: "570000000000",
   phoneLabel: "+57 000 000 0000",
   email: "contacto@tecnijimenez.com",
-  city: "Tu ciudad, País",
+  city: "Barranquilla, Atlántico · Colombia",
   hours: "Lun – Sáb · 7:00 a. m. – 6:00 p. m.",
 };
 
 export const OWNER = {
   name: "Juan Bautista Jiménez Jiménez",
   shortName: "Juan Bautista",
-  role: "Técnico en equipos médicos · Fundador",
-  // Guarda una foto en public/images/juan-bautista.jpg para mostrarla
+  role: "Especialista en autoclaves · Fundador",
   photo: "images/juan-bautista.jpg",
 };
+
+/** Habilidades de Juan Bautista (perfil "Quién soy") */
+export const SKILLS = [
+  { title: "Diagnóstico de fallas", text: "Encuentra la causa real del problema antes de cambiar una sola pieza." },
+  { title: "Electricidad y control", text: "Resistencias, tarjetas, termostatos, temporizadores y controladores digitales." },
+  { title: "Mecánica y vapor", text: "Válvulas, solenoides, empaques, bombas y mecanismos de cierre de puerta." },
+  { title: "Restauración en acero inoxidable", text: "Recupera cámaras, carcasas y paneles hasta dejarlos como nuevos." },
+  { title: "Calibración", text: "Ajuste de presión, temperatura y tiempos de ciclo con pruebas reales." },
+  { title: "Equipos de todas las marcas", text: "Autoclaves horizontales, verticales y de mesa, nacionales e importados." },
+];
 
 export const NAV = [
   { href: "#nosotros", label: "Quién soy" },
   { href: "#servicios", label: "Servicios" },
-  { href: "#fabricacion", label: "Fabricación" },
+  { href: "#restauracion", label: "Restauración" },
   { href: "#trabajos", label: "Trabajos" },
   { href: "#preguntas", label: "Preguntas" },
 ];
@@ -77,17 +86,17 @@ export const SERVICES = [
     ],
   },
   {
-    id: "fabricacion",
+    id: "restauracion",
     number: "03",
-    title: "Fabricación",
+    title: "Restauración",
     description:
-      "Diseño y construcción de autoclaves desde cero, a la medida de la capacidad, el espacio y el uso de cada cliente.",
+      "Recuperación integral de autoclaves usados o fuera de servicio: se reconstruye lo necesario y el equipo vuelve a operar como nuevo.",
     items: [
-      "Diseño según volumen y aplicación",
-      "Cámara en acero inoxidable",
-      "Sistema de control y seguridad",
+      "Desarme e inspección completa",
+      "Recuperación de cámara y carcasa en acero inoxidable",
+      "Nuevo panel de control y cableado",
+      "Cambio de válvulas, manómetros y empaques",
       "Pruebas de presión antes de la entrega",
-      "Instalación y capacitación",
     ],
   },
 ];
@@ -100,17 +109,18 @@ export const EXTRAS = [
 ];
 
 export const SPECS = [
-  ["Cámara", "Acero inoxidable"],
-  ["Control", "Digital o análogo, según requerimiento"],
+  ["Equipo", "Autoclaves usados, dañados o fuera de servicio"],
+  ["Carcasa", "Recuperación o reemplazo en acero inoxidable"],
+  ["Control", "Actualización a panel digital o análogo"],
   ["Seguridad", "Válvula de alivio, manómetro y termostato"],
   ["Pruebas", "Presión, temperatura y hermeticidad"],
   ["Entrega", "Instalación, capacitación y documentación"],
 ];
 
 export const BUILD_STEPS = [
-  { title: "Levantamiento", text: "Capacidad, tipo de carga, espacio disponible y alimentación eléctrica." },
-  { title: "Diseño", text: "Dimensiones, materiales, sistema de control y elementos de seguridad." },
-  { title: "Construcción", text: "Fabricación de la cámara, ensamble de componentes y cableado." },
+  { title: "Evaluación", text: "Estado de la cámara, la carcasa, el sistema eléctrico y los elementos de seguridad." },
+  { title: "Desarme", text: "Limpieza a fondo e identificación de las piezas a recuperar o reemplazar." },
+  { title: "Restauración", text: "Recuperación de la cámara y la carcasa, nuevo panel de control y cableado." },
   { title: "Pruebas", text: "Verificación de presión, temperatura, ciclos completos y válvulas." },
   { title: "Entrega", text: "Instalación, capacitación del personal y documentación." },
 ];
@@ -123,54 +133,54 @@ export const PROCESS = [
 ];
 
 /**
- * TRABAJOS DEL PORTAFOLIO  ⚠️ Ejemplos: reemplazar por trabajos reales
+ * TRABAJOS DEL PORTAFOLIO  (revisa que títulos y descripciones correspondan a cada trabajo)
  * - Guarda las fotos en public/images/trabajos/
  * - image: ruta de la foto (si no existe, se muestra un marcador neutro)
- * - category: "reparacion" | "mantenimiento" | "fabricacion"
+ * - category: "reparacion" | "mantenimiento" | "restauracion"
  */
 export const WORKS = [
   {
-    title: "Autoclave horizontal a la medida",
-    text: "Diseño y construcción completa con cámara en acero inoxidable y panel de control digital.",
-    category: "fabricacion",
-    image: "images/trabajos/trabajo-1.jpg",
+    title: "Autoclave de 175 litros restaurado",
+    text: "Recuperación de la carcasa en acero inoxidable, nuevo panel de control digital y manómetros.",
+    category: "restauracion",
+    image: "images/trabajos/trabajo-4.jpeg",
   },
   {
-    title: "Sistema de calentamiento",
-    text: "Cambio de resistencias y ajuste del control de temperatura.",
-    category: "reparacion",
-    image: "images/trabajos/trabajo-2.jpg",
+    title: "Cámara y puerta recuperadas",
+    text: "El mismo equipo de 175 litros: cámara, bandejas y cierre de puerta listos para operar.",
+    category: "restauracion",
+    image: "images/trabajos/trabajo-3.jpeg",
   },
   {
-    title: "Mantenimiento preventivo integral",
-    text: "Limpieza de cámara, revisión de válvulas y verificación de ciclos.",
+    title: "Autoclave de mesa restaurado",
+    text: "Carcasa renovada, control digital de temperatura, temporizador y manómetro.",
+    category: "restauracion",
+    image: "images/trabajos/trabajo-5.jpeg",
+  },
+  {
+    title: "Autoclave horizontal Eastern",
+    text: "Revisión de válvulas, manómetros, tubería de vapor y panel de control.",
     category: "mantenimiento",
-    image: "images/trabajos/trabajo-3.jpg",
+    image: "images/trabajos/trabajo-2.jpeg",
   },
   {
-    title: "Empaque y cierre de puerta",
-    text: "Corrección de fugas de vapor y ajuste del mecanismo de cierre.",
+    title: "Autoclave Matachana",
+    text: "Diagnóstico y reparación de un equipo hospitalario de ciclos de 120 °C y 135 °C.",
     category: "reparacion",
-    image: "images/trabajos/trabajo-4.jpg",
+    image: "images/trabajos/trabajo-6.jpeg",
   },
   {
-    title: "Autoclave vertical",
-    text: "Equipo compacto diseñado para el espacio y el volumen de trabajo del cliente.",
-    category: "fabricacion",
-    image: "images/trabajos/trabajo-5.jpg",
-  },
-  {
-    title: "Calibración de presión",
-    text: "Verificación de manómetro y prueba de la válvula de seguridad.",
+    title: "Revisión de equipos de laboratorio",
+    text: "Verificación del funcionamiento de equipos en el laboratorio del cliente.",
     category: "mantenimiento",
-    image: "images/trabajos/trabajo-6.jpg",
+    image: "images/trabajos/trabajo-1.jpeg",
   },
 ];
 
 export const CATEGORIES = {
   reparacion: "Reparación",
   mantenimiento: "Mantenimiento",
-  fabricacion: "Fabricación",
+  restauracion: "Restauración",
 };
 
 export const FAQ = [
@@ -183,8 +193,8 @@ export const FAQ = [
     a: "Se trabaja con autoclaves de distintas marcas y tipos: verticales, horizontales y de mesa. Indícanos la marca y el modelo del equipo para confirmarte.",
   },
   {
-    q: "¿Cuánto tiempo toma fabricar un autoclave?",
-    a: "Depende del tamaño, el diseño y la disponibilidad de materiales. Después del levantamiento se entrega un cronograma con los tiempos estimados.",
+    q: "¿Cuánto tiempo toma restaurar un autoclave?",
+    a: "Depende del tamaño, del estado del equipo y de la disponibilidad de repuestos. Después de la evaluación se entrega un cronograma con los tiempos estimados.",
   },
   {
     q: "¿El servicio se presta en sitio?",
