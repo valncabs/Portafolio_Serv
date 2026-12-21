@@ -12,7 +12,7 @@ export default function Faq() {
         <Reveal className="lg:col-span-4">
           <p className="label">
             <span className="label-num">06</span>
-            <span className="h-px w-8 bg-navy-800/20" />
+            <span className="h-px w-8 bg-ink-soft/20" />
             Preguntas frecuentes
           </p>
           <h2 className="mt-5 text-3xl leading-[1.15] sm:text-4xl">Resolvemos tus dudas.</h2>
@@ -26,10 +26,10 @@ export default function Faq() {
             return (
               <div key={item.q} className="border-b border-line">
                 <button onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-6 text-left">
-                  <span className="font-display text-[1.05rem] font-medium text-navy-900">{item.q}</span>
+                  <span className="font-display text-[1.05rem] font-medium text-ink">{item.q}</span>
                   <span className="relative size-4 shrink-0" aria-hidden="true">
-                    <span className="absolute left-0 top-1/2 h-px w-4 bg-navy-800" />
-                    <span className={`absolute left-1/2 top-0 h-4 w-px bg-navy-800 transition-transform duration-300 ${isOpen ? "scale-y-0" : ""}`} />
+                    <span className="absolute left-0 top-1/2 h-px w-4 bg-ink" />
+                    <span className={`absolute left-1/2 top-0 h-4 w-px bg-ink transition-transform duration-300 ${isOpen ? "scale-y-0" : ""}`} />
                   </span>
                 </button>
                 <AnimatePresence initial={false}>

@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Tecni Jiménez · Reparación, mantenimiento y restauración de autoclaves</title>
     <meta name="description" content="Juan Bautista Jiménez Jiménez — Tecni Jiménez, Centro de Equipos Médicos. Reparación, mantenimiento y restauración de autoclaves en Barranquilla, Atlántico." />
-    <meta name="theme-color" content="#14213D" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Aplica el tema guardado (o el del sistema) antes de pintar, para evitar parpadeos
+      try {
+        var t = localStorage.getItem("tema");
+        if (t === "oscuro" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="images/emblema.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

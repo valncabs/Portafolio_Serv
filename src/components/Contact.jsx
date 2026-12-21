@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone, Truck } from "lucide-react";
 import Reveal from "./Reveal.jsx";
 import { CONTACT, waLink } from "../data/site.js";
 
@@ -29,6 +29,7 @@ export default function Contact() {
     { icon: Phone, label: "Teléfono / WhatsApp", value: CONTACT.phoneLabel, href: waLink() },
     { icon: Mail, label: "Correo electrónico", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { icon: MapPin, label: "Ubicación", value: CONTACT.city },
+    { icon: Truck, label: "Cobertura", value: CONTACT.coverage },
     { icon: Clock, label: "Horario de atención", value: CONTACT.hours },
   ];
 
@@ -38,7 +39,7 @@ export default function Contact() {
         <Reveal className="lg:col-span-5">
           <p className="label">
             <span className="label-num">07</span>
-            <span className="h-px w-8 bg-navy-800/20" />
+            <span className="h-px w-8 bg-ink-soft/20" />
             Contacto
           </p>
           <h2 className="mt-5 text-3xl leading-[1.15] sm:text-4xl lg:text-[2.6rem]">Hablemos de tu equipo.</h2>
@@ -57,7 +58,7 @@ export default function Contact() {
                       {value}
                     </a>
                   ) : (
-                    <p className="mt-1 font-semibold text-navy-800">{value}</p>
+                    <p className="mt-1 font-semibold text-ink-soft">{value}</p>
                   )}
                 </div>
               </li>
@@ -66,7 +67,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-7">
-          <form onSubmit={onSubmit} noValidate className="rounded-[6px] border border-line bg-white p-7 sm:p-10">
+          <form onSubmit={onSubmit} noValidate className="rounded-[6px] border border-line bg-surface p-7 sm:p-10">
             <h3 className="text-xl">Solicitud de cotización</h3>
             <p className="mt-1 text-sm text-muted">Al enviar, se abrirá WhatsApp con tu solicitud lista para enviar.</p>
 
@@ -102,7 +103,7 @@ export default function Contact() {
 function Field({ label, children, className = "" }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-2 block text-sm font-medium text-navy-800">{label}</span>
+      <span className="mb-2 block text-sm font-medium text-ink-soft">{label}</span>
       {children}
     </label>
   );

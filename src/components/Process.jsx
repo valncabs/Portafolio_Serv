@@ -17,7 +17,7 @@ export default function Process() {
           {PROCESS.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 0.08} className="relative">
               <div className="flex items-center gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-navy-800/20 font-mono text-sm text-navy-800">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-ink-soft/20 font-mono text-sm text-ink-soft">
                   {i + 1}
                 </span>
                 {i < PROCESS.length - 1 && <span className="hidden h-px flex-1 bg-line lg:block" />}

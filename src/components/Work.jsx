@@ -7,6 +7,7 @@ import { CATEGORIES, WORKS } from "../data/site.js";
 
 const FILTERS = [["todos", "Todos"], ...Object.entries(CATEGORIES)];
 const ICONS = { reparacion: Wrench, mantenimiento: Cog, restauracion: Sparkles };
+const CAT_COLOR = { reparacion: "text-flag-red-ink", mantenimiento: "text-brand-500", restauracion: "text-sun-ink" };
 
 export default function Work() {
   const [filter, setFilter] = useState("todos");
@@ -37,11 +38,11 @@ export default function Work() {
                 role="tab"
                 aria-selected={filter === key}
                 onClick={() => setFilter(key)}
-                className={`relative whitespace-nowrap pb-4 text-sm font-medium transition-colors ${filter === key ? "text-navy-900" : "text-muted hover:text-navy-900"}`}
+                className={`relative whitespace-nowrap pb-4 text-sm font-medium transition-colors ${filter === key ? "text-ink" : "text-muted hover:text-ink"}`}
               >
                 {label}
                 {filter === key && (
-                  <motion.span layoutId="work-tab" className="absolute inset-x-0 bottom-0 h-[2px] bg-navy-800" transition={{ duration: 0.3, ease: "easeOut" }} />
+                  <motion.span layoutId="work-tab" className="absolute inset-x-0 bottom-0 h-[2px] bg-sun" transition={{ duration: 0.3, ease: "easeOut" }} />
                 )}
               </button>
             ))}
@@ -61,11 +62,11 @@ export default function Work() {
                 className="group"
               >
                 <button onClick={() => setActive(w)} className="block w-full overflow-hidden rounded-[6px] text-left" aria-label={`Ampliar: ${w.title}`}>
-                  <div className="aspect-[4/5] overflow-hidden bg-[#e9eef5]">
+                  <div className="aspect-[4/5] overflow-hidden bg-tile">
                     <WorkMedia work={w} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                   </div>
                 </button>
-                <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-brand-500">{CATEGORIES[w.category]}</p>
+                <p className={`mt-5 font-mono text-xs uppercase tracking-[0.12em] ${CAT_COLOR[w.category]}`}>{CATEGORIES[w.category]}</p>
                 <h3 className="mt-2 text-lg">{w.title}</h3>
                 <p className="mt-1.5 text-sm text-muted">{w.text}</p>
               </motion.article>
@@ -93,15 +94,15 @@ export default function Work() {
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[6px] bg-white"
+              className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[6px] bg-surface"
             >
               <div className="min-h-0 flex-1 bg-navy-950"><WorkMedia work={active} fit="contain" className="max-h-[70dvh]" /></div>
               <figcaption className="p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-500">{CATEGORIES[active.category]}</p>
+                <p className={`font-mono text-xs uppercase tracking-[0.12em] ${CAT_COLOR[active.category]}`}>{CATEGORIES[active.category]}</p>
                 <h3 className="mt-2 text-xl">{active.title}</h3>
                 <p className="mt-1 text-muted">{active.text}</p>
               </figcaption>
-              <button onClick={() => setActive(null)} aria-label="Cerrar" className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-white text-navy-900 shadow">
+              <button onClick={() => setActive(null)} aria-label="Cerrar" className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-surface text-ink shadow">
                 <X className="size-5" />
               </button>
             </motion.figure>
@@ -122,10 +123,10 @@ function WorkMedia({ work, className = "", fit = "cover" }) {
   }
   return (
     <div
-      className={`grid size-full place-items-center bg-[#e9eef5] ${className}`}
+      className={`grid size-full place-items-center bg-tile ${className}`}
       style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(31,51,88,0.045) 0 1px, transparent 1px 14px)" }}
     >
-      <Icon className="size-12 text-navy-800/25" strokeWidth={1.1} />
+      <Icon className="size-12 text-ink-soft/25" strokeWidth={1.1} />
     </div>
   );
 }

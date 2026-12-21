@@ -31,8 +31,9 @@ Todo el contenido está en **`src/data/site.js`**:
 | Preguntas frecuentes | `FAQ` |
 
 ### Fotos
-- **Foto de Juan Bautista:** `public/images/juan-bautista.jpg` (vertical, 4:5) — formato .jpeg.
-- **Fotos de trabajos:** `public/images/trabajos/trabajo-1.jpeg` … `trabajo-6.jpeg` (vertical, 4:5) — formato .jpeg.
+- **Foto de Juan Bautista:** `public/images/juan-bautista.jpg` (vertical, 4:5)
+- **Foto del inicio:** `public/images/inicio.jpeg` (vertical, 4:5).
+- **Fotos de trabajos:** `public/images/trabajos/trabajo-2.jpeg` … `trabajo-6.jpeg` (vertical, 4:5).
   Para agregar más, súmalas a `WORKS` en `site.js`.
 - Si una foto no existe, el sitio muestra un marcador neutro (o el emblema, en el caso de la foto de Juan Bautista).
 

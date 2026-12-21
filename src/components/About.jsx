@@ -19,9 +19,9 @@ export default function About() {
                 </div>
               )}
             </div>
-            <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
-              <span className="font-display font-semibold text-navy-900">{OWNER.name}</span>
-              <span className="text-right font-mono text-xs text-muted">{OWNER.role}</span>
+            <figcaption className="mt-4 flex flex-col gap-1 border-b border-line pb-4">
+              <span className="font-display font-semibold text-ink">{OWNER.name}</span>
+              <span className="font-mono text-xs text-muted">{OWNER.role}</span>
             </figcaption>
           </figure>
         </Reveal>
@@ -30,7 +30,7 @@ export default function About() {
           <Reveal>
             <p className="label">
               <span className="label-num">01</span>
-              <span className="h-px w-8 bg-navy-800/20" />
+              <span className="h-px w-8 bg-ink-soft/20" />
               Quién soy
             </p>
             <h2 className="mt-5 text-3xl leading-[1.15] sm:text-4xl lg:text-[2.6rem]">
@@ -40,7 +40,7 @@ export default function About() {
 
           <Reveal delay={0.08} className="mt-7 space-y-4 text-muted">
             <p>
-              Soy <strong className="font-semibold text-navy-900">{OWNER.name}</strong>, fundador de Tecni Jiménez.
+              Soy <strong className="font-semibold text-ink">{OWNER.name}</strong>, fundador de Tecni Jiménez.
               Mi oficio es entender cómo funciona cada parte de un autoclave: lo diagnostico, lo reparo y, cuando otros
               lo dan por perdido, lo restauro hasta dejarlo operando como nuevo.
             </p>
@@ -54,7 +54,7 @@ export default function About() {
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Habilidades</p>
             <div className="mt-3 grid gap-px overflow-hidden rounded-[6px] border border-line bg-line sm:grid-cols-2">
               {SKILLS.map((v, i) => (
-                <div key={v.title} className="bg-white p-6">
+                <div key={v.title} className="bg-surface p-6">
                   <span className="font-mono text-xs text-brand-500">0{i + 1}</span>
                   <h3 className="mt-3 text-base">{v.title}</h3>
                   <p className="mt-1.5 text-sm text-muted">{v.text}</p>
@@ -65,7 +65,7 @@ export default function About() {
 
           <Reveal delay={0.2} className="mt-10">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Sectores que atiendo</p>
-            <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2 text-sm text-navy-800">
+            <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2 text-sm text-ink-soft">
               {SECTORS.map((s) => (
                 <li key={s} className="rounded-[4px] border border-line px-3 py-1.5">{s}</li>
               ))}

@@ -11,6 +11,7 @@ export const CONTACT = {
   phoneLabel: "+57 000 000 0000",
   email: "contacto@tecnijimenez.com",
   city: "Barranquilla, Atlántico · Colombia",
+  coverage: "Servicio en toda Colombia",
   hours: "Lun – Sáb · 7:00 a. m. – 6:00 p. m.",
 };
 
@@ -170,10 +171,10 @@ export const WORKS = [
     image: "images/trabajos/trabajo-6.jpeg",
   },
   {
-    title: "Revisión de equipos de laboratorio",
-    text: "Verificación del funcionamiento de equipos en el laboratorio del cliente.",
-    category: "mantenimiento",
-    image: "images/trabajos/trabajo-1.jpeg",
+    title: "Autoclave de cámara con panel renovado",
+    text: "Carcasa en acero inoxidable, cierre de volante y nuevo panel con manómetros, controles e indicadores.",
+    category: "restauracion",
+    image: "images/trabajos/trabajo-7.jpeg",
   },
 ];
 
@@ -199,6 +200,10 @@ export const FAQ = [
   {
     q: "¿El servicio se presta en sitio?",
     a: "Sí. El diagnóstico y el mantenimiento pueden realizarse en el consultorio, clínica o laboratorio. Las reparaciones mayores pueden requerir trasladar el equipo al taller.",
+  },
+  {
+    q: "¿Atienden fuera de Barranquilla?",
+    a: "Sí. La sede está en Barranquilla, Atlántico, y se presta servicio en toda Colombia. Escríbenos con la ubicación del equipo para coordinar la visita o el traslado.",
   },
   {
     q: "¿Se entrega soporte del trabajo realizado?",
