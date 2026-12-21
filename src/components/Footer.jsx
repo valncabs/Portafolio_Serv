@@ -1,5 +1,4 @@
 import { CONTACT, NAV, OWNER, SERVICES } from "../data/site.js";
-import { ArrowUp } from "lucide-react";
 import Flag from "./Flag.jsx";
 
 export default function Footer() {
@@ -27,21 +26,9 @@ export default function Footer() {
         </FooterCol>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-start justify-between gap-4 py-6 text-xs sm:flex-row sm:items-center">
-          <div className="flex flex-col gap-1">
-            <span>© {new Date().getFullYear()} Tecni Jiménez · Centro de Equipos Médicos</span>
-            <span>Todos los derechos reservados</span>
-          </div>
-          {/* Volver al inicio */}
-          <a
-            href="#inicio"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 py-2 pl-4 pr-2 text-sm font-medium text-white/80 transition-colors hover:border-sun hover:text-white"
-          >
-            Volver al inicio
-            <span className="grid size-7 place-items-center rounded-full bg-sun text-navy-950 transition-transform duration-200 group-hover:-translate-y-0.5">
-              <ArrowUp className="size-4" />
-            </span>
-          </a>
+        <div className="container-x flex flex-col justify-between gap-2 py-6 text-xs sm:flex-row">
+          <span>© {new Date().getFullYear()} Tecni Jiménez · Centro de Equipos Médicos</span>
+          <span>Todos los derechos reservados</span>
         </div>
       </div>
     </footer>

@@ -7,9 +7,9 @@
 export const CONTACT = {
   // ⚠️ REEMPLAZAR con los datos reales de Juan Bautista
   // WhatsApp: solo números, con indicativo de país (ej. Colombia 57 + número)
-  whatsapp: "570000000000",
-  phoneLabel: "+57 000 000 0000",
-  email: "contacto@tecnijimenez.com",
+  whatsapp: "573226426819", // ⚠️ número de PRUEBA: reemplazar por el de Juan Bautista
+  phoneLabel: "+57 322 642 6819",
+  email: "tecnijimenezz@gmail.com",
   city: "Barranquilla, Atlántico · Colombia",
   coverage: "Servicio en toda Colombia",
   hours: "Lun – Sáb · 7:00 a. m. – 6:00 p. m.",

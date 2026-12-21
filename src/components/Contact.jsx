@@ -16,12 +16,22 @@ export default function Contact() {
       return;
     }
     setError("");
+    // Mensaje con formato de WhatsApp (*negrita*, _cursiva_) y secciones separadas
     const text = [
-      `Hola, mi nombre es ${data.nombre.trim()}.`,
-      data.empresa?.trim() && `Institución: ${data.empresa.trim()}`,
-      `Servicio: ${data.servicio}`,
-      `Detalle: ${data.mensaje.trim()}`,
-    ].filter(Boolean).join("\n");
+      "*SOLICITUD DE COTIZACIÓN*",
+      "Tecni Jiménez · Autoclaves",
+      "",
+      "Hola, quisiera cotizar un servicio para mi equipo.",
+      "",
+      `👤 *Nombre:* ${data.nombre.trim()}`,
+      data.empresa?.trim() ? `🏥 *Institución:* ${data.empresa.trim()}` : null,
+      `🔧 *Servicio:* ${data.servicio}`,
+      "",
+      "📝 *Descripción del equipo:*",
+      data.mensaje.trim(),
+      "",
+      "_Enviado desde el sitio web_",
+    ].filter((line) => line !== null).join("\n");
     window.open(waLink(text), "_blank", "noopener");
   };
 

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { ArrowRight, BadgeCheck, Wrench } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import Flag from "./Flag.jsx";
+import Pennant from "./Pennant.jsx";
 import { CONTACT, OWNER } from "../data/site.js";
 
 const fade = (delay = 0) => ({
@@ -22,7 +23,7 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-[36rem] size-[18rem] rounded-full bg-flag-red/20 blur-3xl dark:bg-flag-red/30" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 size-[16rem] rounded-full bg-flag-red/10 blur-3xl dark:bg-flag-red/15" />
 
-      <div className="container-x relative grid items-center gap-14 py-14 lg:grid-cols-12 lg:gap-10 lg:py-24">
+      <div className="container-x relative grid items-center gap-14 py-20 lg:grid-cols-12 lg:gap-10 lg:py-32">
         <div className="lg:col-span-6">
           <motion.p
             {...fade(0)}
@@ -62,7 +63,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Foto de Juan Bautista en el laboratorio, con dos tarjetas flotantes */}
+        {/* Foto de Juan Bautista en el laboratorio, con su banderín */}
         <motion.figure
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,28 +79,14 @@ export default function Hero() {
             />
           </div>
 
+          {/* Banderín con nombre y especialidad */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="absolute -left-3 bottom-8 flex items-center gap-3 rounded-xl border border-line bg-surface/90 py-3 pl-3 pr-5 shadow-xl shadow-navy-950/10 backdrop-blur sm:-left-10"
+            className="absolute bottom-6 left-0"
           >
-            <span className="grid size-10 place-items-center rounded-lg bg-sun text-navy-950">
-              <Wrench className="size-5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-semibold text-ink">{OWNER.shortName} Jiménez</span>
-              <span className="block text-xs text-muted">Especialista en autoclaves</span>
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.85 }}
-            className="absolute right-2 top-2.5 flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[0.68rem] font-semibold sm:-right-6 sm:top-6 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs text-ink shadow-lg shadow-navy-950/10 backdrop-blur"
-          >
-            <BadgeCheck className="size-3.5 text-emerald-500 sm:size-4" /> Diagnóstico experto
+            <Pennant icon={Wrench} title={`${OWNER.shortName} Jiménez`} subtitle="Especialista en autoclaves" />
           </motion.div>
         </motion.figure>
       </div>
