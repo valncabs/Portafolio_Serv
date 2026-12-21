@@ -38,5 +38,5 @@ Todo el contenido está en **`src/data/site.js`**:
 - Si una foto no existe, el sitio muestra un marcador neutro (o el emblema, en el caso de la foto de Juan Bautista).
 
 ### Logo
-`public/images/` contiene el logo original (`logo.jpeg`) y versiones con fondo transparente
-(`logo.png`, `logo-blanco.png`, `emblema.png`, `emblema-blanco.png`).
+`public/images/` contiene el logo en blanco (`logo-blanco.png`, para el pie de página) y el emblema
+en color y en blanco (`emblema.png`, `emblema-blanco.png`).
